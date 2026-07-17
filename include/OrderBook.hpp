@@ -1,3 +1,8 @@
+// Manages the price-time priority queues for a single financial instrument
+// Maintains two separate FlatHashTables (Bids and Asks) mapping price points
+// to PriceLevel doubly-linked lists. This separates the lookup logic from
+// the actual matching execution handled by the MatchingEngine.
+
 #pragma once
 
 #include "FlatHashTable.hpp"

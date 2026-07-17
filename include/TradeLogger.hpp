@@ -93,10 +93,15 @@ private:
   std::vector<TradeRecord> buffer_;
 
   // --- PRODUCER STATE (Core A) ---
-  // Grouped on the same cache line to maximize L1 hits
+  // alignas(64) pads the variables to the exact size of an x86 L1 cache line
+  // Prevents both CPU cores invalidating cache lines.
   alignas(64) size_t local_tail_{0}; 
   size_t cached_head_{0}; 
-  std::atomic<size_t> tail_{0}; // Written by Producer, read by Consumer
+
+  // Written by Producer, read by Consumer.
+  // memory_order_release ensures all prior writes to the buffer_ are visible
+  // to the consumer before the tail index is updated.
+  std::atomic<size_t> tail_{0};
 
   // --- CONSUMER STATE (Core B) ---
   alignas(64) size_t local_head_{0};

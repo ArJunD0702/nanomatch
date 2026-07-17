@@ -64,6 +64,14 @@ ParseStats parse_itch_stream(const MappedFile& file, MatchingEngine& engine, std
       throw std::runtime_error("");
     }
 
+    // Zero-Copy Parsing:
+    // Instead of reading bytes into a local buffer, we cast the memory-mapped
+    // OS page directly into our Protocol structs.
+    //
+    // Note: The structs in Protocol.hpp must be packed (#pragma pack(push, 1))
+    // to prevent the compiler from inserting padding bytes, which would misalign
+    // the payload with the actual ITCH binary specification.
+    const char message_type = payload[0];
     const uint8_t* payload = file.data + offset;
     const char message_type = payload[0];
 

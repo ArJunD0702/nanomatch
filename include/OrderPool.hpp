@@ -14,6 +14,15 @@ public:
   OrderPool(const OrderPool&) = delete;
   OrderPool& operator=(const OrderPool&) = delete;
 
+  // Allocates an Order struct in O(1) time by popping a free index off the stack.
+  // Avoids the OS memory allocator (new/ malloc) entirely during the hot path
+  // to prevent non-deterministic latency spikes and heap fragmentation.
+  //
+  // Edge Case: If the engine receives more concurrent live orders than capacity_,
+  // we intentionally throw rather than dynamically allocating, as hitting the OS heap
+  // would immediately violate the sub-microsecond latency constraints.
+  // The [[unlikely]] attribute hints the compiler to move this throw branch out of
+  // the instruction cache line for the hot path.
   Order* allocate();
 
   void deallocate(Order* order);

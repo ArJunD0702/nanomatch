@@ -41,6 +41,17 @@ private:
   static constexpr double MAX_LOAD = 0.70;
 
   size_t index(const K& key) const;
+
+  // Resolves hash collisions using linear probing (open addressing).
+  // This contiguous traversal leverages the CPU hardware prefetcher, resulting in
+  // near 100% L1 cache hits compared to following scattered pointers in a linked list.
+  //
+  // Edge Case: When an order is executed or canceled, we cannot mark its index
+  // as EMPTY. If we did, a subsequent find() for a key that collided and was
+  // placed after this index would falsely terminate. We use State::DELETED as
+  // a 'tombstone' to indicate the probe should continue.
+  size_t probe(const K& key, bool for_insert) const;
+
   size_t probe(const K& key, bool for_insert) const;
   void insert_internal(const K& key, V value);
   void rehash(size_t new_capacity);

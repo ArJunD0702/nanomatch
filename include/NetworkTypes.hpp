@@ -7,6 +7,8 @@
 struct r16 {
   uint8_t data[2];
 
+  // Converts a 16-bit integer from Big-Endian (network byte order) 
+  // to Little-Endian (host system byte order).
   inline operator uint16_t() const {
     return (static_cast<uint16_t>(data[0]) << 8) |
            (static_cast<uint16_t>(data[1]));
