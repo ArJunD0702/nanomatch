@@ -71,7 +71,6 @@ ParseStats parse_itch_stream(const MappedFile& file, MatchingEngine& engine, std
     // Note: The structs in Protocol.hpp must be packed (#pragma pack(push, 1))
     // to prevent the compiler from inserting padding bytes, which would misalign
     // the payload with the actual ITCH binary specification.
-    const char message_type = payload[0];
     const uint8_t* payload = file.data + offset;
     const char message_type = payload[0];
 

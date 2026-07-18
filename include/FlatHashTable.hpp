@@ -52,7 +52,6 @@ private:
   // a 'tombstone' to indicate the probe should continue.
   size_t probe(const K& key, bool for_insert) const;
 
-  size_t probe(const K& key, bool for_insert) const;
   void insert_internal(const K& key, V value);
   void rehash(size_t new_capacity);
 };
