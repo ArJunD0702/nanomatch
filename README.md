@@ -70,7 +70,7 @@ The benchmarks below empirically validate the cache-optimized design. Tests were
 ### 1. Google Benchmark Results (Microbenchmarks)
 This benchmark isolates the engine and compares the custom data structures against an STL baseline (`std::unordered_map` + `new Order`). 
 
-![Microbenchmarks & Cache](screenshots/bench.jpg)
+![Microbenchmarks & Cache](screenshots/bench.png)
 
 *   **Optimized `AddOrder`:** 28.1 ns / op (vs 52.7 ns for the STL Baseline)
 *   **Optimized `AddOrder` p99 Latency:** 8.68 ns (vs 667.1 ns for the STL Baseline)
