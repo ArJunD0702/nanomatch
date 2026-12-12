@@ -74,7 +74,7 @@ This benchmark isolates the engine and compares the custom data structures again
 
 *   **Optimized `AddOrder`:** 28.1 ns / op (vs 52.7 ns for the STL Baseline)
 *   **Optimized `AddOrder` p99 Latency:** 8.68 ns (vs 667.1 ns for the STL Baseline)
-*   **L1 Data Cache Miss Rate:** 0.11%
+*   **L1 Data Cache Miss Rate:** 0.98%
 
 **Interpretation:** The custom `OrderPool` and `FlatHashTable` completely eliminate the severe tail latency (p99) spikes caused by the OS heap allocator in the STL baseline, dropping worst-case latency from ~667ns down to under 9ns.
 
